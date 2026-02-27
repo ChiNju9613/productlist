@@ -1,0 +1,33 @@
+<h2>My Products</h2>
+
+<form method="post">
+    {% csrf_token %}
+    <input type="text" name="name" placeholder="Product Name" required>
+    <input type="number" name="quantity" placeholder="Quantity" required>
+    <button type="submit">Add Product</button>
+</form>
+
+<br>
+
+<table border="1">
+    <tr>
+        <th>Product Name</th>
+        <th>Quantity</th>
+    </tr>
+    {% for product in products %}
+    <tr>
+        <td>{{ product.name }}</td>
+        <td>{{ product.quantity }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="2">No products added</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<br>
+
+<a href="{% url 'download_pdf' %}">Download PDF</a>
+<br><br>
+<a href="/logout/">Logout</a>
